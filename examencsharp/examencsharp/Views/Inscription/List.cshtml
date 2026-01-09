@@ -1,0 +1,77 @@
+@{
+    ViewData["Title"] = "Liste des Inscriptions";
+    var inscriptions = ViewBag.Inscriptions as List<Inscription>;
+    var classe = ViewBag.Classe as Classe;
+    var anneeEnCours = ViewBag.AnneeEnCours as AnneeScolaire;
+    var classes = ViewBag.Classes as List<Classe>;
+}
+
+<div class="container">
+    <h2>Inscriptions de la classe</h2>
+    
+    @if (classe != null)
+    {
+        <p><strong>Classe:</strong> @classe.Code - @classe.Libelle</p>
+    }
+    
+    @if (anneeEnCours != null)
+    {
+        <p><strong>Année:</strong> @anneeEnCours.Libelle</p>
+    }
+    
+    <div class="mb-3">
+        <label>Changer de classe:</label>
+        <select id="classeSelect" class="form-select">
+            @foreach (var c in classes)
+            {
+                <option value="@c.Id" selected="@(classe?.Id == c.Id)">@c.Code</option>
+            }
+        </select>
+    </div>
+    
+    @if (inscriptions.Count == 0)
+    {
+        <p class="text-warning">Aucune inscription pour cette classe.</p>
+    }
+    else
+    {
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Matricule</th>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Date</th>
+                    <th>Montant</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ins in inscriptions)
+                {
+                    <tr>
+                        <td>@ins.Etudiant.Matricule</td>
+                        <td>@ins.Etudiant.Nom</td>
+                        <td>@ins.Etudiant.Prenom</td>
+                        <td>@ins.Date.ToString("dd/MM/yyyy")</td>
+                        <td>@ins.Montant</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="4"><strong>Total:</strong></td>
+                    <td><strong>@inscriptions.Sum(i => i.Montant)</strong></td>
+                </tr>
+            </tfoot>
+        </table>
+    }
+    
+    <a href="/Inscription" class="btn btn-secondary">Nouvelle inscription</a>
+</div>
+
+<script>
+    document.getElementById('classeSelect').addEventListener('change', function() {
+        var classeId = this.value;
+        window.location.href = '/Inscription/List?classeId=' + classeId;
+    });
+</script>

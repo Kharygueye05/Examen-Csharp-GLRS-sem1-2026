@@ -1,0 +1,56 @@
+@{
+    ViewData["Title"] = "Inscription";
+    var classes = ViewBag.Classes as List<Classe>;
+    var anneeEnCours = ViewBag.AnneeEnCours as AnneeScolaire;
+}
+
+<div class="container">
+    <h2>Nouvelle Inscription</h2>
+    
+    @if (anneeEnCours != null)
+    {
+        <p><strong>Année en cours:</strong> @anneeEnCours.Libelle</p>
+    }
+    
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-@(TempData["Type"])">
+            @TempData["Message"]
+        </div>
+    }
+    
+    <form method="post" class="border p-3">
+        <div class="mb-3">
+            <label>Matricule</label>
+            <input type="text" name="matricule" class="form-control" required>
+        </div>
+        
+        <div class="mb-3">
+            <label>Nom</label>
+            <input type="text" name="nom" class="form-control" required>
+        </div>
+        
+        <div class="mb-3">
+            <label>Prénom</label>
+            <input type="text" name="prenom" class="form-control" required>
+        </div>
+        
+        <div class="mb-3">
+            <label>Montant</label>
+            <input type="number" name="montant" class="form-control" required>
+        </div>
+        
+        <div class="mb-3">
+            <label>Classe</label>
+            <select name="classeId" class="form-select" required>
+                <option value="">Choisir une classe</option>
+                @foreach (var classe in classes)
+                {
+                    <option value="@classe.Id">@classe.Code - @classe.Libelle</option>
+                }
+            </select>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+    </form>
+</div>

@@ -1,0 +1,8 @@
+C:\Users\hp\Desktop\Baila wane\License3\Semestre5\C#\examencsharp\examencsharp\obj\Debug\net8.0\examencsharp.csproj.AssemblyReference.cache
+C:\Users\hp\Desktop\Baila wane\License3\Semestre5\C#\examencsharp\examencsharp\obj\Debug\net8.0\examencsharp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\hp\Desktop\Baila wane\License3\Semestre5\C#\examencsharp\examencsharp\obj\Debug\net8.0\examencsharp.AssemblyInfoInputs.cache
+C:\Users\hp\Desktop\Baila wane\License3\Semestre5\C#\examencsharp\examencsharp\obj\Debug\net8.0\examencsharp.AssemblyInfo.cs
+C:\Users\hp\Desktop\Baila wane\License3\Semestre5\C#\examencsharp\examencsharp\obj\Debug\net8.0\examencsharp.csproj.CoreCompileInputs.cache
+C:\Users\hp\Desktop\Baila wane\License3\Semestre5\C#\examencsharp\examencsharp\obj\Debug\net8.0\examencsharp.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\hp\Desktop\Baila wane\License3\Semestre5\C#\examencsharp\examencsharp\obj\Debug\net8.0\examencsharp.RazorAssemblyInfo.cache
+C:\Users\hp\Desktop\Baila wane\License3\Semestre5\C#\examencsharp\examencsharp\obj\Debug\net8.0\examencsharp.RazorAssemblyInfo.cs
